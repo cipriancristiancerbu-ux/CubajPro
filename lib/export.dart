@@ -90,7 +90,7 @@ pw.Widget _line(String a, String b, {bool bold = false}) => pw.Padding(
 /// PDF pentru o listă.
 Future<void> sharePdfList(BuildContext c, AppState s, WoodList l) async {
   toast(c, s.t('pdfGen'));
-  final pv = l.sec != 'f';
+  const pv = true;
   final head = [s.t('nr'), s.t('sp'), s.t('detail'), s.t('pcsH'), 'm³', s.t('hum'), 'Kg',
     if (pv) '${s.t('price')} ${s.cs}/m³',
     if (pv) '${s.t('value')} ${s.cs}'];

@@ -63,11 +63,31 @@ double clampFactor(int i, double k) {
 }
 
 const quickLengths = [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
-const quickThickness = [2.0, 2.2, 2.5, 3.0, 4.0, 5.0, 7.0, 8.0, 10.0];
+const quickThickness = [2.0, 2.2, 2.5, 3.0, 4.0, 5.0, 7.0, 8.0, 10.0, 12.0, 14.0, 15.0];
 
 /// Prețuri afișate pe ecranul Pro când magazinul nu răspunde (doar orientativ).
 const fallbackPrices = {
   'RON': [14.99, 99.0],
   'EUR': [2.99, 19.99],
   'USD': [3.49, 22.99],
+  'PLN': [12.99, 89.99],
+};
+
+/// Limbile aplicației, în ordine alfabetică după numele propriu. Implicit: română.
+const languages = {
+  'de': 'Deutsch',
+  'en': 'English',
+  'es': 'Español',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'pl': 'Polski',
+  'ro': 'Română',
+};
+
+/// Monedele, în ordine alfabetică. Implicit: RON.
+const currencies = {
+  'EUR': 'EUR (€)',
+  'PLN': 'PLN (zł)',
+  'RON': 'RON (lei)',
+  'USD': r'USD ($)',
 };

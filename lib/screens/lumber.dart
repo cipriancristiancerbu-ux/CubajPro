@@ -119,9 +119,9 @@ class _LumberScreenState extends State<LumberScreen> {
                 Row(children: [
                   Expanded(child: NumField(c: len, label: s.t('len'), onChanged: up)),
                   sp8,
-                  Expanded(child: NumField(c: w, focus: wFocus, label: s.t(unedged ? 'widM' : 'wid'), hint: '15', onChanged: up)),
+                  Expanded(child: NumField(c: w, focus: wFocus, label: s.t(unedged ? 'widM' : 'wid'), onChanged: up)),
                   sp8,
-                  Expanded(child: NumField(c: g, label: s.t('thk'), hint: s.fN(2.5), onChanged: up, onSubmit: _add)),
+                  Expanded(child: NumField(c: g, label: s.t('thk'), onChanged: up, onSubmit: _add)),
                 ]),
                 const SizedBox(height: 10),
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [

@@ -34,13 +34,26 @@ class HomeScreen extends StatelessWidget {
           TextSpan(text: 'Pro', style: TextStyle(fontWeight: FontWeight.w700, color: sawdust)),
         ])),
         actions: [
-          ActionChip(
-            label: Text(s.pro ? 'PRO' : s.t('free'),
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: s.pro ? Colors.black : Colors.white)),
-            backgroundColor: s.pro ? sawdust : Colors.white12,
-            side: BorderSide.none,
-            visualDensity: VisualDensity.compact,
-            onPressed: () => s.go(4),
+          // Butonul spre abonament: galben, vizibil pe bara verde.
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Material(
+              color: sawdust,
+              borderRadius: BorderRadius.circular(20),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () => s.go(4),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(s.pro ? Icons.verified : Icons.workspace_premium, size: 18, color: spruce),
+                    const SizedBox(width: 5),
+                    Text(s.pro ? 'PRO' : s.t('premium'),
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: spruce)),
+                  ]),
+                ),
+              ),
+            ),
           ),
           IconButton(
             tooltip: s.t('settings'),

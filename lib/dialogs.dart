@@ -401,27 +401,26 @@ Future<void> settingsSheet(BuildContext c, AppState s) {
               _gap,
               Text(s.t('lang'), style: const TextStyle(fontSize: 12)),
               const SizedBox(height: 6),
-              SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: 'ro', label: Text('Română')),
-                  ButtonSegment(value: 'en', label: Text('English')),
+              DropdownButtonFormField<String>(
+                // ignore: deprecated_member_use
+                value: s.lang,
+                isExpanded: true,
+                items: [
+                  for (final e in languages.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
                 ],
-                selected: {s.lang},
-                onSelectionChanged: (v) => s.setLang(v.first),
+                onChanged: (v) => s.setLang(v ?? 'ro'),
               ),
               _gap,
               Text(s.t('currency'), style: const TextStyle(fontSize: 12)),
               const SizedBox(height: 6),
-              SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: 'RON', label: Text('RON (lei)')),
-                  ButtonSegment(value: 'EUR', label: Text('EUR (€)')),
-                  ButtonSegment(value: 'USD', label: Text(r'USD ($)')),
+              DropdownButtonFormField<String>(
+                // ignore: deprecated_member_use
+                value: s.cur,
+                isExpanded: true,
+                items: [
+                  for (final e in currencies.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
                 ],
-                selected: {s.cur},
-                onSelectionChanged: (v) => s.setCur(v.first),
+                onChanged: (v) => s.setCur(v ?? 'RON'),
               ),
               Hint(s.t('humHint')),
               const Divider(height: 28),

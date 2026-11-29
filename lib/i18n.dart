@@ -2,7 +2,7 @@
 
 const i18n = <String, Map<String, String>>{
   'ro': {
-    'free': 'Gratuit',
+    'free': 'Gratuit', 'premium': 'Premium',
     'tL': 'Liste', 'tB': 'Bușteni', 'tC': 'Cherestea', 'tF': 'Foc', 'tP': 'Pro',
     'secB': 'Bușteni', 'secC': 'Cherestea', 'secF': 'Lemn de foc',
     'newList': '+ Listă nouă', 'newT': 'Listă nouă', 'lName': 'Nume listă',
@@ -68,7 +68,7 @@ const i18n = <String, Map<String, String>>{
     'sentWith': 'Trimis cu CubajPro - Cubaj Lemn',
   },
   'en': {
-    'free': 'Free',
+    'free': 'Free', 'premium': 'Premium',
     'tL': 'Lists', 'tB': 'Logs', 'tC': 'Lumber', 'tF': 'Firewood', 'tP': 'Pro',
     'secB': 'Logs', 'secC': 'Lumber', 'secF': 'Firewood',
     'newList': '+ New list', 'newT': 'New list', 'lName': 'List name',

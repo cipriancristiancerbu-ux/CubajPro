@@ -133,7 +133,7 @@ class _LogsScreenState extends State<LogsScreen> {
                   Expanded(child: NumField(c: len, label: s.t('len'), onChanged: up)),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: NumField(c: d, focus: dFocus, label: s.t(smalian ? 'd1' : 'dMid'), hint: '32', onChanged: up, onSubmit: _add),
+                    child: NumField(c: d, focus: dFocus, label: s.t(smalian ? 'd1' : 'dMid'), onChanged: up, onSubmit: _add),
                   ),
                 ]),
                 if (smalian) ...[

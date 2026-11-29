@@ -108,7 +108,7 @@ class WoodList {
   final String sec; // 'b', 'c', 'f'
   final List<Item> items;
   bool done;
-  double price; // preț general pe m³ (sau pe ster la lemn de foc)
+  double price; // preț general pe m³
   String date; // yyyy-MM-dd
 
   double get vol => items.fold(0.0, (s, x) => s + x.v);
@@ -117,9 +117,8 @@ class WoodList {
   int get pieces => items.fold(0, (s, x) => s + x.n);
   bool get hasItemPrices => items.any((x) => x.p > 0);
 
-  double valueWith(double p) => sec == 'f'
-      ? steri * p
-      : items.fold(0.0, (s, x) => s + x.v * (x.p > 0 ? x.p : p));
+  /// Valoarea = m³ × preț (la toate secțiunile, inclusiv lemn de foc).
+  double valueWith(double p) => items.fold(0.0, (s, x) => s + x.v * (x.p > 0 ? x.p : p));
   double get value => valueWith(price);
 
   /// Prețul aplicat unei poziții (propriu sau general).

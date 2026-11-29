@@ -134,7 +134,7 @@ class _FirewoodScreenState extends State<FirewoodScreen> {
                     : s.t('range', {'a': s.fN(f[0]), 'b': s.fN(f[1]), 'm': s.fN(f[2])})),
                 const SizedBox(height: 10),
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  Expanded(flex: 8, child: NumField(c: st, label: s.t('steri'), hint: '10', onChanged: up, onSubmit: _add)),
+                  Expanded(flex: 8, child: NumField(c: st, label: s.t('steri'), onChanged: up, onSubmit: _add)),
                   sp8,
                   Expanded(
                     flex: 14,

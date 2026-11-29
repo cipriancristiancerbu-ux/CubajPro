@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'config.dart';
 import 'data.dart';
 import 'i18n.dart';
+import 'i18n_more.dart';
 import 'models.dart';
 
 /// Starea aplicației: liste, setări, Pro. Se salvează local pe telefon.
@@ -38,7 +39,9 @@ class AppState extends ChangeNotifier {
           .toList();
       open = Map<String, String>.from(j['open'] as Map? ?? {});
       lang = j['lang'] as String? ?? 'ro';
+      if (!languages.containsKey(lang)) lang = 'ro';
       cur = j['cur'] as String? ?? 'RON';
+      if (!currencies.containsKey(cur)) cur = 'RON';
       pro = j['pro'] as bool? ?? false;
       firstUse = j['firstUse'] as String? ?? firstUse;
       finishes = (j['finishes'] as num?)?.toInt() ?? 0;
@@ -73,24 +76,30 @@ class AppState extends ChangeNotifier {
 
   // ---------- texte și formate ----------
   String t(String k, [Map<String, Object>? a]) {
-    var v = i18n[lang]?[k] ?? i18n['ro']![k] ?? k;
+    var v = i18n[lang]?[k] ?? i18nMore[lang]?[k] ?? i18n['en']![k] ?? i18n['ro']![k] ?? k;
     a?.forEach((x, y) => v = v.replaceAll('{$x}', '$y'));
     return v.replaceAll('{store}', Config.storeName);
   }
 
   List<String> tl(String k) => t(k).split('|');
 
-  String get _loc => lang == 'en' ? 'en_US' : 'ro';
+  String get _loc => lang == 'en' ? 'en_US' : lang;
   String fN(num v) => NumberFormat('0.##', _loc).format(v);
   String f0(num v) => NumberFormat('#,##0', _loc).format(v);
   String f2(num v) => NumberFormat('#,##0.00', _loc).format(v);
   String f3(num v) => NumberFormat('#,##0.000', _loc).format(v);
   String fW(num kg) => kg >= 1000 ? '${f2(kg / 1000)} t' : '${f0(kg)} kg';
-  String get cs => cur == 'RON' ? (lang == 'en' ? 'RON' : 'lei') : (cur == 'EUR' ? '€' : r'$');
+  String get cs => switch (cur) {
+        'RON' => lang == 'ro' ? 'lei' : 'RON',
+        'EUR' => '€',
+        'PLN' => 'zł',
+        _ => r'$',
+      };
   String money(num v) => cur == 'USD' ? '\$${f2(v)}' : '${f2(v)} $cs';
   String sec(String s) => t({'b': 'secB', 'c': 'secC', 'f': 'secF'}[s] ?? 'secB');
-  String spN(String sp) => lang == 'en' ? (speciesEn[sp] ?? sp) : sp;
-  String pu(String s) => '$cs/${s == 'f' ? t('ster') : 'm³'}';
+  String spN(String sp) => lang == 'ro' ? sp : (speciesNames[lang]?[sp] ?? speciesEn[sp] ?? sp);
+  /// Prețul e mereu pe m³ (inclusiv la lemn de foc).
+  String pu(String s) => '$cs/m³';
   String monthLabel(String ym) {
     final p = ym.split('-');
     if (p.length != 2) return ym;
@@ -251,7 +260,7 @@ class AppState extends ChangeNotifier {
       rows.add([
         i + 1, spN(x.sp), dimLong(x), x.n, x.v.toStringAsFixed(3),
         p > 0 ? p.toStringAsFixed(2) : '',
-        p > 0 && l.sec != 'f' ? (x.v * p).toStringAsFixed(2) : '',
+        p > 0 ? (x.v * p).toStringAsFixed(2) : '',
         fN(x.u), x.kg.round(),
       ]);
     }
