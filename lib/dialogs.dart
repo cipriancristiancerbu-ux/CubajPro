@@ -110,7 +110,6 @@ Future<void> finishDialog(BuildContext c, AppState s, String sec) async {
               NumField(
                 c: price,
                 label: '${s.t('price')} (${s.pu(sec)})${l.hasItemPrices ? ' ${s.t('priceRest')}' : ''}',
-                hint: '900',
                 onChanged: (_) => set(() {}),
               ),
               _gap,
