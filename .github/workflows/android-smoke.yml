@@ -48,11 +48,11 @@ jobs:
             adb logcat -c
             adb shell am start -W -n ro.cubajpro.cubajpro/.MainActivity
             sleep 30
-            adb shell pidof ro.cubajpro.cubajpro && echo "REZULTAT: aplicatia RULEAZA dupa 30 s" || echo "REZULTAT: aplicatia S-A INCHIS"
+            adb shell pidof ro.cubajpro.cubajpro > pid.txt || true
             adb exec-out screencap -p > screen.png
             adb logcat -d > logcat.txt
-            echo "===== ERORI ====="
-            grep -E "FATAL|AndroidRuntime|E flutter|F DEBUG|F libc|Abort message|dlopen|UnsatisfiedLink|ClassNotFound|cubajpro" logcat.txt | tail -150 || true
+            grep -E "FATAL|AndroidRuntime|E flutter|F DEBUG|F libc|Abort message|UnsatisfiedLink|ClassNotFound" logcat.txt | grep -i "cubajpro\|FATAL\|flutter" | tail -80 || true
+            if [ -s pid.txt ]; then echo "REZULTAT: aplicatia RULEAZA dupa 30 s"; else echo "::error::Aplicatia S-A INCHIS la pornire (vezi logcat.txt)"; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
