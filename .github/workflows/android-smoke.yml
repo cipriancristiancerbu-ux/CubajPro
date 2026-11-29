@@ -8,6 +8,9 @@ on:
   push:
     paths:
       - .github/workflows/android-smoke.yml
+      - android/**
+      - lib/**
+      - pubspec.yaml
 
 jobs:
   smoke:

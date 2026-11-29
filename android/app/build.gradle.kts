@@ -60,6 +60,11 @@ android {
             // (bun doar pentru instalare directă pe telefon, NU se poate încărca în Play Console).
             signingConfig = if (releaseStoreFile != null) signingConfigs.getByName("release")
                             else signingConfigs.getByName("debug")
+            // Reguli suplimentare R8 (vezi proguard-rules.pro): fără ele aplicația se închide la pornire.
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }
