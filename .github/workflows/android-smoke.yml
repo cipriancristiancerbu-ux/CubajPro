@@ -1,0 +1,59 @@
+# Test de pornire: instalează APK-ul release pe un emulator Android 16,
+# îl pornește și salvează jurnalul (logcat) și o captură de ecran.
+# Pornește manual (Actions > "Test pornire Android" > Run workflow) sau la modificarea acestui fișier.
+name: Test pornire Android
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/android-smoke.yml
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: APK release (la fel ca pentru telefon)
+        run: flutter build apk --release
+      - name: Activează KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator Android 16 – instalare și pornire
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            adb logcat -c
+            adb shell am start -W -n ro.cubajpro.cubajpro/.MainActivity
+            sleep 30
+            adb shell pidof ro.cubajpro.cubajpro && echo "REZULTAT: aplicatia RULEAZA dupa 30 s" || echo "REZULTAT: aplicatia S-A INCHIS"
+            adb exec-out screencap -p > screen.png
+            adb logcat -d > logcat.txt
+            echo "===== ERORI ====="
+            grep -E "FATAL|AndroidRuntime|E flutter|F DEBUG|F libc|Abort message|dlopen|UnsatisfiedLink|ClassNotFound|cubajpro" logcat.txt | tail -150 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-pornire
+          path: |
+            logcat.txt
+            screen.png
