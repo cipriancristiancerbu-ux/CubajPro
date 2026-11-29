@@ -1,0 +1,44 @@
+name: cubajpro
+description: "CubajPro - Cubaj Lemn: cubaj bușteni, cherestea și lemn de foc."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  intl: ^0.20.3
+  google_mobile_ads: ^9.2.0
+  in_app_purchase: ^3.3.1
+  in_app_purchase_android: ^0.5.5
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  share_plus: ^13.3.1
+  path_provider: ^2.1.4
+  in_app_review: ^2.0.9
+  url_launcher: ^6.3.0
+  in_app_purchase_storekit: ^0.4.17
+  app_tracking_transparency: ^2.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#123A2C"
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#123A2C"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
